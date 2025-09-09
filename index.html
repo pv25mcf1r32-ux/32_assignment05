@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog Website</title>
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      line-height: 1.6;
+      background: #f9f9f9;
+      color: #333;
+    }
+    a {
+      color: inherit;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      background: #222;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .logo {
+      font-family: 'Pacifico', cursive;
+      font-size: 28px;
+    }
+    nav a {
+      margin: 0 15px;
+      position: relative;
+      font-weight: bold;
+      color: white;
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      left: 0;
+      bottom: -5px;
+      background: #ff6b6b;
+      transition: width 0.3s;
+    }
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .hero {
+      height: 80vh; 
+      background: url('bgimage.jpg') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+    }
+    .hero h1 {
+      font-family: 'Lora', serif;
+      font-size: 48px;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+    }
+    .btn {
+      margin-top: 20px;
+      padding: 12px 30px;
+      background: #ff6b6b;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-size: 18px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 0;
+    }
+    .btn:active::after {
+      animation: ripple 0.6s linear;
+    }
+    @keyframes ripple {
+      0% { transform: translate(-50%, -50%) scale(0.2); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(4); opacity: 0; }
+    }
+
+    .blogs {
+      display: flex;
+      justify-content: space-around;
+      padding: 60px 50px;
+      gap: 20px;
+    }
+    .blog-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 5px 10px rgba(218, 79, 14, 0.1);
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 1.0s;
+      width: 30%;
+      cursor: pointer;
+    }
+    .blog-card img {
+      width: 100%;
+      transition: transform 0.5s ease;
+    }
+    .blog-card:hover img {
+      transform: scale(1.3);
+    }
+    .blog-card:hover {
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    .blog-card h3 {
+      padding: 20px;
+      font-family: 'Lora', serif;
+    }
+
+    .categories {
+      text-align: center;
+      padding: 50px;
+    }
+    .categories h2 {
+      margin-bottom: 30px;
+      font-family: 'Pacifico';
+      font-size: 50px;
+      font-weight: 100px;
+    }
+    .cat-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+    .cat-buttons button {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-weight: bold;
+      background: #e98ea4;
+      transition: transform 0.3s, background 0.3s;
+    }
+    .cat-buttons button:hover {
+      transform: scale(1.3);
+      background: #acdf5a;
+      color: white;
+    }
+
+    .subscribe {
+      background: #222;
+      color: white;
+      text-align: center;
+      padding: 60px 30px;
+    }
+    .subscribe input {
+      padding: 10px;
+      width: 200px;
+      margin: 10px;
+      border-radius: 20px;
+    }
+    .subscribe button {
+      padding: 12px 30px;
+      background: #ff6b6b;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: box-shadow 0.3s;
+    }
+    .subscribe button:hover {
+      box-shadow: 0 0 20px #72f06e;
+    }
+
+    footer {
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo"><b>MyBlog</b></div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="#blogs">Blog</a>
+      <a href="#categories">Categories</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero" >
+    <h1>Welcome to <b style="font-size: 50; color:aquamarine; font-family:algerian;">MyBlog</b></h1>
+  </section>
+
+  <section class="blogs" id="blogs">
+    <div class="blog-card">
+      <img src="blog_image1.jfif" alt="Blog 1">
+      <h3>Blog Post One</h3>
+    </div>
+    <div class="blog-card">
+      <img src="blog_image2.webp" alt="Blog 2">
+      <h3>Blog Post Two</h3>
+    </div>
+    <div class="blog-card">
+      <img src="blog_image3.jfif" alt="Blog 3">
+      <h3>Blog Post Three</h3>
+    </div>
+  </section>
+
+  <section class="categories" id="categories">
+    <h2>Explore Categories</h2>
+    <div class="cat-buttons">
+      <button>Travel</button>
+      <button>Gaming</button>
+      <button>Lifestyle</button>
+      <button>Varansi</button>
+    </div>
+  </section>
+
+  <section class="subscribe">
+    <h2>Subscribe to our Newsletter</h2>
+    <form>
+      <input type="text" placeholder="Enter Name" required>
+      <input type="email" placeholder="Enter Email" required>
+      <button type="submit">Subscribe</button>
+    </form>
+  </section>
+
+  <footer id="contact">
+    <p>&copy; 2025 MyBlog. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
